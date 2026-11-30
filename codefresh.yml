@@ -50,7 +50,7 @@ steps:
       SERVICE_ACCOUNT: ${{GCP_CODEFRESH_SERVICE_ACCOUNT}}
 
   Build:
-    image: maven:3.9.11-eclipse-temurin-21-alpine
+    image: maven:3.10.2-eclipse-temurin-21-alpine
     working_directory: ./
     commands:
       - mvn ${{MVN_CLI_OPT}} versions:set -DnewVersion=${{RELEASE_NAME}}
