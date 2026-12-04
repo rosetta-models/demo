@@ -1,6 +1,6 @@
 namespace demo.emissions.ingestion.json
 version "${project.version}"
-
+//test
 enum CurrencyEnum:
     GBP
     USD
