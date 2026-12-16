@@ -21,14 +21,7 @@
     <rosetta.dsl.version>10.17.3</rosetta.dsl.version>
     <rosetta.bundle.version>12.35.0</rosetta.bundle.version>
 
-    <xtext.version>2.38.0</xtext.version>
-    <guava.version>33.8.0-jre</guava.version>
-    <guice.version>6.0.0</guice.version>
-    <jackson.version>2.23.1</jackson.version>
 
-    <junit.version>6.1.3</junit.version>
-    <mockito.version>5.25.0</mockito.version>
-    <hamcrest.version>3.0</hamcrest.version>
 
     <!-- Plugins -->
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
@@ -47,30 +40,13 @@
 
   <dependencyManagement>
     <dependencies>
-      <dependency>
-        <groupId>com.google.inject</groupId>
-        <artifactId>guice-bom</artifactId>
-        <version>${guice.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <!-- Must be imported before xtext-dev-bom: the first BOM to manage an artifact wins,
-           and xtext-dev-bom pins the JUnit Platform to 1.x -->
-      <dependency>
-        <groupId>org.junit</groupId>
-        <artifactId>junit-bom</artifactId>
-        <version>${junit.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <!-- xtext START -->
-      <dependency>
-        <groupId>org.eclipse.xtext</groupId>
-        <artifactId>xtext-dev-bom</artifactId>
-        <version>${xtext.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
+            <dependency>
+                <groupId>org.finos.rune</groupId>
+                <artifactId>rune-bom</artifactId>
+                <version>${rosetta.dsl.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
       <!-- xtext END -->
       <!-- rosetta START -->
       <dependency>
@@ -111,34 +87,6 @@
         </exclusions>
       </dependency>
       <!-- rosetta END -->
-      <!-- Pin the transitive Jackson artifacts (pulled in via rune-common) through the BOM, so
-           core, databind and annotations stay aligned, to fix CVE-2026-89407 (jackson-core)
-           and CVE-2026-110879 (jackson-databind) -->
-      <dependency>
-        <groupId>com.fasterxml.jackson</groupId>
-        <artifactId>jackson-bom</artifactId>
-        <version>${jackson.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>com.google.guava</groupId>
-        <artifactId>guava</artifactId>
-        <version>${guava.version}</version>
-      </dependency>
-      <!-- test -->
-      <dependency>
-        <groupId>org.mockito</groupId>
-        <artifactId>mockito-bom</artifactId>
-        <version>${mockito.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.hamcrest</groupId>
-        <artifactId>hamcrest</artifactId>
-        <version>${hamcrest.version}</version>
-      </dependency>
     </dependencies>
   </dependencyManagement>
 
