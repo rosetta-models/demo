@@ -17,3 +17,9 @@ type IsoVehicleData:
 
 type IsoEmissionsData:
     co number (1..1)
+
+type ProductIdentifier: <"Comprises an identifier and a source. The associated metadata key denotes the ability to associate a hash value to the ProductIdentifier instantiations for the purpose of model cross-referencing, in support of functionality such as the event effect and the lineage.">
+    [metadata key]
+    identifier string (1..1) <"Provides an identifier associated with a specific product.  The identifier is unique within the public source specified in the source attribute.">
+        [metadata scheme]
+    source string (1..1) <"Defines the source of the identifier.">
