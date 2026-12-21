@@ -8,3 +8,4 @@ metaType scheme string
 metaType address string
 metaType location string
 metaType test string
+metaType test2 string
