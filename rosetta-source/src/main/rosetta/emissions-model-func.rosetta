@@ -1,6 +1,8 @@
 namespace demo.emissions.model
 version "${project.version}"
 
+// dev dev
+
 func Create_VehicleOwnership: <"Creation of a vehicle ownership record file">
     inputs:
         drivingLicence DrivingLicence (0..*)
