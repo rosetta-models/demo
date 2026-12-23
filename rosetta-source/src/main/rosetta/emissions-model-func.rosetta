@@ -11,6 +11,8 @@ func Create_VehicleOwnership: <"Creation of a vehicle ownership record file">
     output:
         vehicleOwnership VehicleOwnership (1..1)
 
+    // test test
+
     condition DrivingLicenceExpiry: <"Driving licence must not be expired">
         drivingLicence -> dateOfRenewal
             extract ResolveRelativeDate -> adjustedDate
